@@ -9,10 +9,16 @@
     if (saved && Array.isArray(saved.tasks)) {
       state = saved;
       if (!state.settings) state.settings = { nickname: '', theme: 'auto', eveningHour: 20 };
-      if (!Array.isArray(state.templates)) state.templates = SoftDay.seed.createStarterState().templates;
+      if (!Array.isArray(state.templates)) state.templates = SoftDay.seed.createCleanState().templates;
       if (!Array.isArray(state.notes)) state.notes = [];
+      if (!state.settings.cleanedSeedV1) {
+        state.tasks = state.tasks.filter((t) => !(t.id && t.id.startsWith('seed_')));
+        state.notes = state.notes.filter((n) => !(n.id && n.id.startsWith('seed_')));
+        state.settings.cleanedSeedV1 = true;
+        SoftDay.StorageRepo.save(state);
+      }
     } else {
-      state = SoftDay.seed.createStarterState();
+      state = SoftDay.seed.createCleanState();
       SoftDay.StorageRepo.save(state);
     }
     applyTheme();
@@ -412,6 +418,7 @@
 
   function resetDemoData() {
     state = SoftDay.seed.createStarterState();
+    state.settings.cleanedSeedV1 = true;
     applyTheme();
     persist();
   }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'softday-v2';
+const CACHE_NAME = 'softday-v3';
 const ASSETS = [
   './',
   './index.html',

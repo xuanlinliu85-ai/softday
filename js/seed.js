@@ -1,6 +1,53 @@
 (function (global) {
   const SoftDay = (global.SoftDay = global.SoftDay || {});
 
+  const DEFAULT_TEMPLATES = [
+    {
+      id: 'tpl_1',
+      name: '理财到期续做提醒',
+      content:
+        '【称呼】您好呀，温柔提醒您一下，您之前配置的理财产品即将到期啦～如果您近期没有其他用款安排，我这边帮您筛选了两款同风险等级、收益很稳的接续方案，您方便时我发您参考一下？'
+    },
+    {
+      id: 'tpl_2',
+      name: '大额存单/定期提前预警',
+      content:
+        '【称呼】您好！提前跟您说一声，您手上的这笔定期/存单过几天就要到期啦。最近行里新额度比较紧俏，如果您打算继续稳健打理，我可以先帮您留意和预留一下～'
+    },
+    {
+      id: 'tpl_3',
+      name: '新发产品温和分享',
+      content:
+        '【称呼】最近好呀～看到这期新上的一款稳健打理产品风格和您平时的配置挺合拍的，不占用您太多时间，先把产品要素卡片发您看看，有兴趣的话随时微信找我聊。'
+    },
+    {
+      id: 'tpl_4',
+      name: '客户生日温暖祝福',
+      content:
+        '【称呼】生日快乐呀🎂✨ 祝您新的一岁顺心舒展、健康常伴！行里这边我也为您准备了一份小小心意，改天有空路过网点或者我顺路时给您带过去～'
+    },
+    {
+      id: 'tpl_5',
+      name: '约见面谈温柔确认',
+      content:
+        '【称呼】您好呀，跟您确认一下我们约好的时间：今天/明天【时间】，贵宾室这边我都提前安排妥当啦，您路上慢行，到了直接微信告诉我就可以～'
+    }
+  ];
+
+  function createCleanState() {
+    return {
+      settings: {
+        nickname: '',
+        theme: 'auto', // 'auto' | 'light' | 'dark'
+        eveningHour: 20,
+        cleanedSeedV1: true
+      },
+      tasks: [],
+      templates: DEFAULT_TEMPLATES.map((t) => Object.assign({}, t)),
+      notes: []
+    };
+  }
+
   function createStarterState() {
     const u = SoftDay.utils;
     const today = u.todayStr();
@@ -12,7 +59,8 @@
       settings: {
         nickname: '',
         theme: 'auto', // 'auto' | 'light' | 'dark'
-        eveningHour: 20
+        eveningHour: 20,
+        cleanedSeedV1: true
       },
       tasks: [
         {
@@ -154,38 +202,7 @@
           createdAt: Date.now() - 900000
         }
       ],
-      templates: [
-        {
-          id: 'tpl_1',
-          name: '理财到期续做提醒',
-          content:
-            '【称呼】您好呀，温柔提醒您一下，您之前配置的理财产品即将到期啦～如果您近期没有其他用款安排，我这边帮您筛选了两款同风险等级、收益很稳的接续方案，您方便时我发您参考一下？'
-        },
-        {
-          id: 'tpl_2',
-          name: '大额存单/定期提前预警',
-          content:
-            '【称呼】您好！提前跟您说一声，您手上的这笔定期/存单过几天就要到期啦。最近行里新额度比较紧俏，如果您打算继续稳健打理，我可以先帮您留意和预留一下～'
-        },
-        {
-          id: 'tpl_3',
-          name: '新发产品温和分享',
-          content:
-            '【称呼】最近好呀～看到这期新上的一款稳健打理产品风格和您平时的配置挺合拍的，不占用您太多时间，先把产品要素卡片发您看看，有兴趣的话随时微信找我聊。'
-        },
-        {
-          id: 'tpl_4',
-          name: '客户生日温暖祝福',
-          content:
-            '【称呼】生日快乐呀🎂✨ 祝您新的一岁顺心舒展、健康常伴！行里这边我也为您准备了一份小小心意，改天有空路过网点或者我顺路时给您带过去～'
-        },
-        {
-          id: 'tpl_5',
-          name: '约见面谈温柔确认',
-          content:
-            '【称呼】您好呀，跟您确认一下我们约好的时间：今天/明天【时间】，贵宾室这边我都提前安排妥当啦，您路上慢行，到了直接微信告诉我就可以～'
-        }
-      ],
+      templates: DEFAULT_TEMPLATES.map((t) => Object.assign({}, t)),
       notes: [
         {
           id: 'seed_n1',
@@ -209,5 +226,5 @@
     };
   }
 
-  SoftDay.seed = { createStarterState };
+  SoftDay.seed = { createCleanState, createStarterState };
 })(window);

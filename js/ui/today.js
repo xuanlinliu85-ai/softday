@@ -174,7 +174,7 @@
               <circle class="ring-track" cx="24" cy="24" r="${radius}"></circle>
               <circle class="ring-progress" cx="24" cy="24" r="${radius}" stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}"></circle>
             </svg>
-            <span class="ring-label tnum">${doneCount}/${totalCount}</span>
+            <span class="ring-label tnum">${totalCount === 0 ? '0' : doneCount + '/' + totalCount}</span>
           </div>
           <button class="icon-pill-btn" title="晚间 30 秒温柔收尾" aria-label="晚间 30 秒温柔收尾" data-action="open-evening">
             ${SoftDay.icon('moon')}
