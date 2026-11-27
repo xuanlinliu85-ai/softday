@@ -1,0 +1,148 @@
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* 温柔治愈派奶油底色与微光层次 */
+  --bg-canvas: #FAF7F2;
+  --bg-ambient-1: radial-gradient(circle at 12% 8%, rgba(201, 138, 85, 0.12), transparent 44%);
+  --bg-ambient-2: radial-gradient(circle at 88% 18%, rgba(109, 152, 134, 0.10), transparent 46%);
+  --bg-ambient-3: radial-gradient(circle at 74% 88%, rgba(179, 136, 150, 0.09), transparent 48%);
+
+  --bg-surface: rgba(255, 255, 255, 0.88);
+  --bg-surface-solid: #FFFFFF;
+  --bg-surface-subtle: rgba(247, 243, 237, 0.78);
+  --bg-glass: rgba(252, 250, 246, 0.78);
+  --bg-glass-strong: rgba(255, 253, 250, 0.88);
+  --bg-hero: linear-gradient(145deg, rgba(255, 253, 249, 0.96), rgba(252, 245, 236, 0.92));
+
+  --ink-primary: #2C2825;
+  --ink-secondary: #78716A;
+  --ink-muted: #A8A098;
+  --ink-on-accent: #FFFDF9;
+
+  --border-hairline: rgba(44, 40, 37, 0.07);
+  --border-soft: rgba(44, 40, 37, 0.11);
+  --border-hero: rgba(201, 138, 85, 0.24);
+
+  /* 莫兰迪语义色 */
+  --color-meet: #5B84A6;
+  --color-meet-soft: rgba(91, 132, 166, 0.13);
+  --color-remind: #C98A55;
+  --color-remind-soft: rgba(201, 138, 85, 0.15);
+  --color-life: #6D9886;
+  --color-life-soft: rgba(109, 152, 134, 0.14);
+  --color-note: #B38896;
+  --color-note-soft: rgba(179, 136, 150, 0.15);
+  --color-personal: #8E8880;
+  --color-personal-soft: rgba(142, 136, 128, 0.13);
+  --color-danger: #C76862;
+  --color-danger-soft: rgba(199, 104, 98, 0.12);
+
+  /* 苹果式细腻浮雕阴影 */
+  --shadow-card: 0 2px 10px rgba(44, 40, 37, 0.035), 0 1px 2px rgba(44, 40, 37, 0.03);
+  --shadow-hero: 0 14px 36px -12px rgba(201, 138, 85, 0.18), 0 4px 12px rgba(44, 40, 37, 0.04);
+  --shadow-float: 0 16px 40px -10px rgba(44, 40, 37, 0.14), 0 2px 8px rgba(44, 40, 37, 0.05);
+  --shadow-sheet: 0 -10px 40px rgba(44, 40, 37, 0.14);
+
+  /* 圆角与动效 */
+  --radius-hero: 24px;
+  --radius-card: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --radius-sheet: 28px;
+  --radius-pill: 999px;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --glass-blur: blur(24px) saturate(180%);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg-canvas: #181716;
+    --bg-ambient-1: radial-gradient(circle at 14% 8%, rgba(201, 138, 85, 0.11), transparent 44%);
+    --bg-ambient-2: radial-gradient(circle at 86% 20%, rgba(109, 152, 134, 0.09), transparent 46%);
+    --bg-ambient-3: radial-gradient(circle at 70% 88%, rgba(179, 136, 150, 0.08), transparent 48%);
+
+    --bg-surface: rgba(38, 36, 34, 0.9);
+    --bg-surface-solid: #262422;
+    --bg-surface-subtle: rgba(48, 45, 42, 0.72);
+    --bg-glass: rgba(30, 29, 27, 0.8);
+    --bg-glass-strong: rgba(36, 34, 32, 0.92);
+    --bg-hero: linear-gradient(145deg, rgba(44, 40, 36, 0.95), rgba(36, 33, 30, 0.92));
+
+    --ink-primary: #F3EFEA;
+    --ink-secondary: #B5ADA5;
+    --ink-muted: #7C756E;
+    --ink-on-accent: #FFFDF9;
+
+    --border-hairline: rgba(243, 239, 234, 0.08);
+    --border-soft: rgba(243, 239, 234, 0.13);
+    --border-hero: rgba(201, 138, 85, 0.32);
+
+    --color-meet: #78A3C4;
+    --color-meet-soft: rgba(120, 163, 196, 0.18);
+    --color-remind: #DBA06C;
+    --color-remind-soft: rgba(219, 160, 108, 0.18);
+    --color-life: #84B29E;
+    --color-life-soft: rgba(132, 178, 158, 0.18);
+    --color-note: #C99EAD;
+    --color-note-soft: rgba(201, 158, 173, 0.18);
+    --color-personal: #A8A199;
+    --color-personal-soft: rgba(168, 161, 153, 0.16);
+    --color-danger: #DF827C;
+    --color-danger-soft: rgba(223, 130, 124, 0.16);
+
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.25);
+    --shadow-hero: 0 16px 38px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(219, 160, 108, 0.12);
+    --shadow-float: 0 18px 44px -10px rgba(0, 0, 0, 0.55);
+    --shadow-sheet: 0 -12px 44px rgba(0, 0, 0, 0.48);
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #181716;
+  --bg-ambient-1: radial-gradient(circle at 14% 8%, rgba(201, 138, 85, 0.11), transparent 44%);
+  --bg-ambient-2: radial-gradient(circle at 86% 20%, rgba(109, 152, 134, 0.09), transparent 46%);
+  --bg-ambient-3: radial-gradient(circle at 70% 88%, rgba(179, 136, 150, 0.08), transparent 48%);
+
+  --bg-surface: rgba(38, 36, 34, 0.9);
+  --bg-surface-solid: #262422;
+  --bg-surface-subtle: rgba(48, 45, 42, 0.72);
+  --bg-glass: rgba(30, 29, 27, 0.8);
+  --bg-glass-strong: rgba(36, 34, 32, 0.92);
+  --bg-hero: linear-gradient(145deg, rgba(44, 40, 36, 0.95), rgba(36, 33, 30, 0.92));
+
+  --ink-primary: #F3EFEA;
+  --ink-secondary: #B5ADA5;
+  --ink-muted: #7C756E;
+  --ink-on-accent: #FFFDF9;
+
+  --border-hairline: rgba(243, 239, 234, 0.08);
+  --border-soft: rgba(243, 239, 234, 0.13);
+  --border-hero: rgba(201, 138, 85, 0.32);
+
+  --color-meet: #78A3C4;
+  --color-meet-soft: rgba(120, 163, 196, 0.18);
+  --color-remind: #DBA06C;
+  --color-remind-soft: rgba(219, 160, 108, 0.18);
+  --color-life: #84B29E;
+  --color-life-soft: rgba(132, 178, 158, 0.18);
+  --color-note: #C99EAD;
+  --color-note-soft: rgba(201, 158, 173, 0.18);
+  --color-personal: #A8A199;
+  --color-personal-soft: rgba(168, 161, 153, 0.16);
+  --color-danger: #DF827C;
+  --color-danger-soft: rgba(223, 130, 124, 0.16);
+
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --shadow-hero: 0 16px 38px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(219, 160, 108, 0.12);
+  --shadow-float: 0 18px 44px -10px rgba(0, 0, 0, 0.55);
+  --shadow-sheet: 0 -12px 44px rgba(0, 0, 0, 0.48);
+}

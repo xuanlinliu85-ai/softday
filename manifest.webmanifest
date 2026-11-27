@@ -1,0 +1,20 @@
+{
+  "name": "Soft Day",
+  "short_name": "Soft Day",
+  "description": "温柔治愈派 Apple 风个人日常记事、客户提醒与轻量随笔助手",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+}
+
+body {
+  background-image: var(--bg-ambient-1), var(--bg-ambient-2), var(--bg-ambient-3);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+input,
+textarea,
+select {
+  outline: none;
+}
+
+svg {
+  display: block;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 应用外壳：Mobile-first 单栏 -> >=900px macOS 三栏 */
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* macOS 左侧毛玻璃侧边栏（移动端隐藏） */
+.mac-sidebar {
+  display: none;
+}
+
+/* 主滚动区 */
+.main-viewport {
+  flex: 1;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: calc(12px + var(--safe-top)) 16px calc(106px + var(--safe-bottom));
+}
+
+/* macOS 右侧详情面板（移动端隐藏，改用 Bottom Sheet） */
+.mac-inspector {
+  display: none;
+}
+
+/* 移动端底部悬浮毛玻璃导航栏 + 独立快速记录按钮 */
+.mobile-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(14px + var(--safe-bottom));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 18px;
+  pointer-events: none;
+}
+
+.mobile-tabbar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-float);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  color: var(--ink-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.28s var(--ease-spring);
+}
+
+.tab-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tab-btn.is-active {
+  background: var(--ink-primary);
+  color: var(--bg-canvas);
+  box-shadow: 0 4px 12px rgba(44, 40, 37, 0.14);
+}
+
+.fab-add {
+  pointer-events: auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #D59863, #BE7D48);
+  color: #FFFDF9;
+  box-shadow: 0 10px 26px rgba(201, 138, 85, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+}
+
+.fab-add:active {
+  transform: scale(0.92);
+}
+
+.fab-add svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* macOS >= 900px 三栏一体工作台 */
+@media (min-width: 900px) {
+  .app-shell {
+    flex-direction: row;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .mobile-dock {
+    display: none;
+  }
+
+  .mac-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 252px;
+    flex-shrink: 0;
+    padding: 22px 16px 18px;
+    background: var(--bg-glass);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-right: 1px solid var(--border-hairline);
+    justify-content: space-between;
+  }
+
+  .main-viewport {
+    max-width: none;
+    height: 100dvh;
+    overflow-y: auto;
+    padding: 26px 32px 48px;
+  }
+
+  .main-inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .mac-inspector {
+    display: flex;
+    flex-direction: column;
+    width: 356px;
+    flex-shrink: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    padding: 24px 20px 32px;
+    background: var(--bg-glass);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-left: 1px solid var(--border-hairline);
+  }
+}
+
+/* 自定义柔和滚动条 */
+@media (min-width: 900px) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(120, 113, 106, 0.22);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
